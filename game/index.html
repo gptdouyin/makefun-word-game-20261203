@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Word Morph: Ladder Rush</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <!-- How to play / cover screen -->
+  <section id="howto-screen" class="screen">
+    <h1 class="title">WORD MORPH</h1>
+    <h2 class="subtitle">Ladder Rush</h2>
+    <div class="howto-panel">
+      <h3>How to play</h3>
+      <p><strong>The twist:</strong> transform START into TARGET by changing <strong>exactly ONE letter</strong> at a time. Every step must be a real word.</p>
+      <ul>
+        <li>3 rounds. Example: COLD &gt; CORD &gt; CARD &gt; WARD &gt; WARM</li>
+        <li>Type a 4-letter word, press Enter or click Submit.</li>
+        <li>Fewer steps and faster finishes score more. Par is shown each round.</li>
+        <li>Controls: keyboard typing + Enter, mouse clicks. Press R to restart.</li>
+      </ul>
+      <p class="score-preview">Score: <span id="preview-score">0</span> &nbsp;|&nbsp; Timer: <span id="preview-timer">00:00</span> &nbsp;|&nbsp; Steps: <span id="preview-steps">0</span></p>
+    </div>
+    <button id="start-btn" class="btn btn-primary">Start Game</button>
+  </section>
+
+  <!-- Game screen -->
+  <section id="game-screen" class="screen">
+    <header class="hud">
+      <span id="round-label">Round 1 of 3</span>
+      <span id="score-label">Score: 0</span>
+      <span id="timer-label">00:00</span>
+      <span id="steps-label">Steps: 0</span>
+      <span id="par-label">Par: 4 steps</span>
+    </header>
+    <div class="words-row">
+      <div class="word-box">
+        <div class="word-label">CURRENT</div>
+        <div id="current-tiles" class="tiles"></div>
+      </div>
+      <div class="word-arrow">→</div>
+      <div class="word-box">
+        <div class="word-label">TARGET</div>
+        <div id="target-tiles" class="tiles"></div>
+      </div>
+    </div>
+    <div class="chain-label">Chain:</div>
+    <div id="chain-box" class="chain-box"></div>
+    <div class="input-row">
+      <input id="guess-input" type="text" maxlength="4" placeholder="Type word" autocomplete="off" autocapitalize="characters">
+      <button id="submit-btn" class="btn">Submit</button>
+      <button id="hint-btn" class="btn btn-secondary">Hint</button>
+    </div>
+    <div id="feedback" class="feedback feedback-ok">Change ONE letter to make a new word.</div>
+    <button id="next-btn" class="btn btn-primary" style="display:none">Next Round</button>
+  </section>
+
+  <!-- Game over screen -->
+  <section id="gameover-screen" class="screen">
+    <h1 class="title">GAME OVER</h1>
+    <h2 id="final-score" class="final-score">Final Score: 0</h2>
+    <h3 id="final-grade" class="final-grade">Grade: Word Starter</h3>
+    <p id="round-summary" class="round-summary">Round scores: 0</p>
+    <div class="howto-panel">
+      <p>You morphed words one letter at a time. Fewer steps = higher score. Press R or click Play Again to restart.</p>
+    </div>
+    <button id="restart-btn" class="btn btn-primary">Play Again</button>
+  </section>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
